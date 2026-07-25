@@ -1,0 +1,15 @@
+---
+name: rhea
+description: Rhea biochemical reaction endpoint
+domain: biochemical reactions
+kind: endpoint
+id: https://www.rhea-db.org/
+prefix: rhea
+vocab_namespace: http://rdf.rhea-db.org/
+endpoint:
+  url: https://sparql.rhea-db.org/sparql
+  federated: false
+seed_questions: seed_questions.yml
+import:
+  format: spex
+  source_path: examples/spex

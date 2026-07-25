@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BootSPARQL</title>
+    <link rel="stylesheet" href="/static/styles.css?v=1.0.0">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>BootSPARQL</h1>
+        <p id="session-subtitle">Generate questions while the KG grows</p>
+      </div>
+      <div class="header-actions">
+        <span id="mode-pill" class="pill muted">Loading</span>
+        <span id="key-pill" class="pill muted">Checking key</span>
+      </div>
+    </header>
+
+    <main class="workbench">
+      <aside class="control-column">
+        <section class="panel overview-panel">
+          <h2>Dataset, Config, Statistics</h2>
+          <label for="dataset-select">Dataset</label>
+          <select id="dataset-select"></select>
+          <label for="scope-select">Endpoint scope</label>
+          <select id="scope-select"></select>
+          <div id="artifact-status" class="status-list"></div>
+          <div class="stat-grid">
+            <div><span id="stat-triples">0</span><small>triples</small></div>
+            <div><span id="stat-nodes">0</span><small>nodes</small></div>
+            <div><span id="stat-predicates">0</span><small>predicates</small></div>
+            <div><span id="stat-questions">0</span><small>questions</small></div>
+          </div>
+        </section>
+
+        <section class="panel demo-script-panel">
+          <div class="section-heading compact-heading">
+            <div>
+              <h2>Live Generation Flow</h2>
+              <p id="demo-script-caption">Select seed entities and example questions, generate, then inspect the appended run</p>
+            </div>
+            <button id="demo-reset-button" type="button" title="Reset the current live workflow">Reset</button>
+          </div>
+          <ol id="demo-script-steps" class="demo-steps"></ol>
+        </section>
+
+      </aside>
+
+      <section class="graph-stage">
+        <div class="graph-toolbar">
+          <div>
+            <h2>Knowledge Graph</h2>
+            <p id="graph-caption">Loaded from the local KG; Generate runs live endpoint + OpenRouter steps</p>
+          </div>
+          <div class="toolbar-buttons">
+            <button id="reload-button" type="button" title="Reload local KG and run cache">Reload</button>
+            <button id="zoom-out-button" class="icon-button" type="button" title="Zoom out" aria-label="Zoom out">-</button>
+            <button id="zoom-in-button" class="icon-button" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+            <button id="fit-graph-button" type="button" title="Fit graph to view">Fit</button>
+            <button id="pause-graph-button" type="button" title="Pause or resume graph dynamics">Pause</button>
+          </div>
+        </div>
+        <div class="graph-search">
+          <label for="node-search-input">Find entity or value</label>
+          <input id="node-search-input" type="search" placeholder="Label, IRI, or SPARQL result value">
+          <span id="node-search-count">0 matches</span>
+          <label class="inline-check" for="neighborhood-toggle">
+            <input id="neighborhood-toggle" type="checkbox">
+            Show neighbors only
+          </label>
+          <select id="neighborhood-depth" title="Neighborhood depth">
+            <option value="1">1-hop</option>
+            <option value="2">2-hop</option>
+          </select>
+          <button id="focus-search-button" type="button" title="Focus the first matching node">Focus</button>
+          <button id="clear-search-button" type="button" title="Clear graph search">Clear</button>
+        </div>
+        <div class="graph-legend" aria-label="Graph highlight legend">
+          <span><i class="legend-dot clicked"></i>Clicked entity</span>
+          <span><i class="legend-dot search"></i>Search match</span>
+          <span><i class="legend-dot local"></i>Entities in local KG</span>
+          <span class="workflow-legend"><i class="legend-dot seed"></i>Seed entities</span>
+          <span class="workflow-legend"><i class="legend-dot new-local"></i>Newly added entities</span>
+          <span><i class="legend-dot sparql-entity"></i>Entities in query-matched triples</span>
+          <span><i class="legend-edge query-edge"></i>Relations in query-matched triples</span>
+          <span><i class="legend-dot answer-entity"></i>Returned answers</span>
+        </div>
+        <div class="graph-canvas">
+          <svg id="graph-svg" role="img" aria-label="Knowledge graph sample"></svg>
+        </div>
+        <div class="split">
+          <section class="panel compact">
+            <h2>Clicked Entity</h2>
+            <dl id="node-details" class="details"></dl>
+          </section>
+          <details id="triples-details" class="panel details-panel compact">
+            <summary>
+              <span>Displayed KG Triples</span>
+              <small id="triple-count">0 shown</small>
+            </summary>
+            <div id="triple-table" class="triple-table"></div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <section class="run-log-section">
+      <div class="panel run-log-panel">
+        <div class="section-heading">
+          <div>
+            <h2>Generated Question Log</h2>
+            <p id="run-log-caption">Collapsed run history; expand one item to inspect selected seed entities, selected example questions, generated SPARQL, result rows, and local KG cache updates</p>
+          </div>
+          <span id="run-count" class="pill muted">0 runs</span>
+        </div>
+        <div id="run-quality" class="run-quality"></div>
+        <div id="run-list" class="run-list"></div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="/static/app.js?v=1.0.0"></script>
+  </body>
+</html>

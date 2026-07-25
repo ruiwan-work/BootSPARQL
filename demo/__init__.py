@@ -1,0 +1,1 @@
+"""BootSPARQL local web application."""
